@@ -17,44 +17,36 @@ public class PlayerInputs : MonoBehaviour
 
     }
 
-    public Directions MovementKeys(int numLegs)
+    public Directions WalkKeys()
     {
-
-        if (numLegs == 2)
+        if (Input.GetKey(KeyCode.A))
         {
-            if (Input.GetKey(KeyCode.A))
-            {
-                return Directions.Left;
-            }
-            else if (Input.GetKey(KeyCode.D))
-            {
-                return Directions.Right;
-            }
-            else
-            {
-                return Directions.None;
-            }
+            return Directions.Left;
         }
-        else if (numLegs == 1)
+        else if (Input.GetKey(KeyCode.D))
         {
-            if (Input.GetKeyDown(KeyCode.A))
-            {
-                return Directions.Left;
-            }
-            else if (Input.GetKeyDown(KeyCode.D))
-            {
-                return Directions.Right;
-            }
-            else
-            {
-                return Directions.None;
-            }
+            return Directions.Right;
         }
         else
         {
             return Directions.None;
         }
+    }
 
+    public Directions HopKeys()
+    {
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            return Directions.Left;
+        }
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            return Directions.Right;
+        }
+        else
+        {
+            return Directions.None;
+        }
     }
 }
 
