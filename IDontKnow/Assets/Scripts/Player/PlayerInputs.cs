@@ -48,5 +48,15 @@ public class PlayerInputs : MonoBehaviour
             return Directions.None;
         }
     }
+
+    public bool JumpKey()
+    {
+        if (Input.GetKeyUp(KeyCode.Space))
+        {
+            return true;
+        }
+
+        return false;
+    }
 }
 
